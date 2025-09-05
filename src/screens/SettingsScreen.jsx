@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export default function SettingsScreen({ onSave, initialSettings, onDelete }) {
+export default function SettingsScreen({ onSave, initialSettings, onCancel, onDelete }) {
   const [name, setName] = useState(initialSettings?.name || "");
   const [targetDate, setTargetDate] = useState(initialSettings?.targetDate || "");
   const [showWorkdays, setShowWorkdays] = useState(initialSettings?.showWorkdays || false);
@@ -24,7 +24,15 @@ export default function SettingsScreen({ onSave, initialSettings, onDelete }) {
         <input type="text" value={name} onChange={(e) => setName(e.target.value)} required style={styles.input} />
 
         <label style={styles.label}>Enddatum:</label>
-        <input type="date" value={targetDate} onChange={(e) => setTargetDate(e.target.value)} required style={styles.input} />
+        <input
+          type="date"
+          value={targetDate}
+          onChange={(e) => setTargetDate(e.target.value)}
+          required
+          min={new Date().toISOString().split("T")[0]}   // Nur Zukunft
+          style={styles.input}
+        />
+
 
         <label style={styles.checkbox}>
           <input type="checkbox" checked={showWorkdays} onChange={() => setShowWorkdays(!showWorkdays)} />
@@ -90,13 +98,30 @@ export default function SettingsScreen({ onSave, initialSettings, onDelete }) {
 
 
         <div style={styles.buttonRow}>
-          <button type="submit" style={styles.button}>Speichern</button>
+          <button type="submit" style={styles.button}>
+            💾
+          </button>
+
           {initialSettings && (
-            <button type="button" style={{ ...styles.button, backgroundColor: "red" }} onClick={onDelete}>
-              Löschen
+            <button
+              type="button"
+              style={{ ...styles.button, backgroundColor: "red" }}
+              onClick={onDelete}
+            >
+              🗑️
             </button>
           )}
+
+          <button
+            type="button"
+            style={{ ...styles.button, backgroundColor: "gray" }}
+            onClick={onCancel}
+          >
+            ❌
+          </button>
         </div>
+
+
       </form>
     </div>
   );

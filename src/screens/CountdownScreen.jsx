@@ -273,14 +273,4 @@ const styles = {
     cursor: "pointer",
   },
   text: { fontSize: "20px", margin: "8px 0", cursor: "pointer" },
-  editButton: {
-    marginTop: "25px",
-    padding: "12px 24px",
-    fontSize: "16px",
-    borderRadius: "8px",
-    border: "none",
-    backgroundColor: "#007bff",
-    color: "white",
-    cursor: "pointer",
-  },
 };

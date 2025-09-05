@@ -155,7 +155,12 @@ const styles = {
   },
   label: { fontWeight: "bold", marginBottom: "5px" },
   checkbox: { marginBottom: "12px", fontSize: "16px" },
-  buttonRow: { display: "flex", justifyContent: "space-between", marginTop: "20px" },
+  buttonRow: {
+    display: "flex",
+    justifyContent: "center",
+    marginTop: "20px",
+    gap: "10px", // ✅ sorgt für Zwischenraum
+  },
   button: {
     padding: "10px 20px",
     borderRadius: "8px",

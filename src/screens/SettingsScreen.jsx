@@ -111,7 +111,6 @@ export default function SettingsScreen({ onSave, initialSettings, onCancel, onDe
               🗑️
             </button>
           )}
-
           <button
             type="button"
             style={{ ...styles.button, backgroundColor: "gray" }}
@@ -121,7 +120,20 @@ export default function SettingsScreen({ onSave, initialSettings, onCancel, onDe
           </button>
         </div>
 
-
+        {/* Donate Button */}
+        <div style={{ marginTop: "20px", textAlign: "center" }}>
+          <button
+            type="button"
+            style={{
+              ...styles.button,
+              backgroundColor: "#ff813f", // BMC-Orange
+              fontSize: "18px"
+            }}
+            onClick={() => window.open("https://buymeacoffee.com/FloMoe", "_blank")}
+          >
+            ☕
+          </button>
+        </div>
       </form>
     </div>
   );
